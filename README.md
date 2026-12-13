@@ -1,344 +1,73 @@
-
-
-
-
-
-
 # Voice-to-Voice AI Assistant
 
+**Domain:** Applied AI · **Status:** File-based prototype
 
+A Python application that converts recorded speech to text, generates an AI response and saves it as synthesized audio.
 
-## Description
+## Technologies
 
+Python · OpenAI Whisper · Cohere · gTTS · FFmpeg · python-dotenv
 
-
-A Voice-to-Voice AI Assistant that converts user speech into text using OpenAI Whisper, processes the text using Cohere to generate an AI response, and converts the response back into audio using gTTS.
-
-
-
-## How It Works
-
-
-
-The project consists of three main stages:
-
-
-
-### 1. Speech-to-Text
-
-
-
-The application receives an audio file from the user and uses OpenAI Whisper to convert the spoken audio into written text.
-
-
-
-### 2. LLM Processing
-
-
-
-The generated text is sent to the Cohere Large Language Model, which processes the user's input and generates an appropriate AI response.
-
-
-
-### 3. Text-to-Speech
-
-
-
-The AI-generated response is converted back into speech using gTTS and saved as an audio file.
-
-
-
-## Technologies Used
-
-
-
-- Python
-
-- OpenAI Whisper
-
-- Cohere
-
-- gTTS
-
-- FFmpeg
-
-
-
-## Project Structure
-
-
+## Architecture
 
 ```text
-
-Voice-AI-Assistant/
-
-├── app.py
-
-├── requirements.txt
-
-├── README.md
-
-├── .gitignore
-
-├── audio/
-
-│   └── input.wav
-
-└── src/
-
-    ├── speech_to_text.py
-
-    ├── llm.py
-
-    └── text_to_speech.py
-
+audio/input.wav → Whisper → Text → Cohere → Response → gTTS → audio/output.mp3
 ```
 
+The response module uses Cohere's `command-a-03-2025` model. Speech synthesis is configured for English.
 
+## Repository Contents
 
-## Requirements
+| File | Purpose |
+| --- | --- |
+| [app.py](app.py) | Pipeline orchestration |
+| [src/speech_to_text.py](src/speech_to_text.py) | Speech recognition |
+| [src/llm.py](src/llm.py) | Cohere response generation |
+| [src/text_to_speech.py](src/text_to_speech.py) | Audio synthesis |
+| [requirements.txt](requirements.txt) | Pinned dependencies |
 
+## Getting Started
 
-
-Before running the project, make sure you have:
-
-
-
-- Python 3.13
-
-- FFmpeg
-
-- A Cohere API Key
-
-
-
-## Installation
-
-
-
-Clone the repository:
-
-
+Use Python 3.13 (the documented development version), FFmpeg on PATH and a valid Cohere API key.
 
 ```bash
-
-git clone YOUR_REPOSITORY_URL
-
+git clone https://github.com/AdelAteeq/Voice-to-Voice-AI-Assistant-.git
+cd Voice-to-Voice-AI-Assistant-
+python -m venv .venv
 ```
 
-
-
-Navigate to the project directory:
-
-
+Activate the virtual environment, then run:
 
 ```bash
-
-cd Voice-AI-Assistant
-
-```
-
-
-
-Install the required Python packages:
-
-
-
-```bash
-
 pip install -r requirements.txt
-
-```
-
-
-
-## FFmpeg
-
-
-
-FFmpeg is required by Whisper to process audio files.
-
-
-
-Make sure FFmpeg is installed and available through the system PATH.
-
-
-
-You can verify the installation with:
-
-
-
-```bash
-
 ffmpeg -version
-
 ```
 
+Create a local `.env` file:
 
-
-## Environment Variables
-
-
-
-Create a `.env` file in the project root directory and add your Cohere API key:
-
-
-
-```env
-
+```dotenv
 COHERE_API_KEY=your_api_key_here
-
 ```
 
-
-
-Do not upload the `.env` file to GitHub.
-
-
-
-## Input Audio
-
-
-
-Place the input audio file inside the `audio` folder with the following name:
-
-
-
-```text
-
-audio/input.wav
-
-```
-
-
-
-The application uses this file as the user's voice input.
-
-
-
-## Running the Project
-
-
-
-Run the application using:
-
-
+Place an audio recording at `audio/input.wav`, then:
 
 ```bash
-
 python app.py
-
 ```
 
+The application prints the transcription and response and is designed to save synthesized speech at `audio/output.mp3`.
 
+## Results & Validation
 
-The application will perform the following steps:
+The repository contains the three pipeline modules and a sample audio input. No benchmark, automated end-to-end test or current dependency compatibility verification is provided here.
 
+## Limitations & Next Steps
 
-
-1. Convert the input audio to text using Whisper.
-
-2. Send the text to Cohere.
-
-3. Generate an AI response.
-
-4. Convert the AI response to speech using gTTS.
-
-5. Save the generated audio output.
-
-
-
-## Example Workflow
-
-
-
-```text
-
-Input Audio
-
-     ↓
-
-Whisper
-
-     ↓
-
-Speech-to-Text
-
-     ↓
-
-Cohere LLM
-
-     ↓
-
-AI Response
-
-     ↓
-
-gTTS
-
-     ↓
-
-Audio Output
-
-```
-
-
-
-## Example
-
-
-
-The user provides a WAV audio file containing speech.
-
-
-
-Whisper converts the speech into text:
-
-
-
-```text
-
-User: Hello, how are you?
-
-```
-
-
-
-The text is sent to Cohere, which generates an AI response:
-
-
-
-```text
-
-AI: I'm doing well. How can I help you?
-
-```
-
-
-
-The response is then converted into an audio file using gTTS.
-
-
-
-## Security
-
-
-
-The Cohere API key is stored in the `.env` file and should never be uploaded to GitHub.
-
-
-
-The `.gitignore` file is configured to prevent sensitive files and generated files from being uploaded.
-
-
+- This is a file-based workflow, not a live streaming voice assistant.
+- Cohere and gTTS require network access; API availability may change.
+- Add error handling, multilingual synthesis and repeatable end-to-end tests.
+- Never commit API keys or sensitive audio. Review external-service data handling before processing private recordings.
 
 ## Author
 
-
-
-Adel
-
-```
-
-
-
+[Adel Bin Ateeq](https://github.com/AdelAteeq)
